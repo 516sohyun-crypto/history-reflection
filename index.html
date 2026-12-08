@@ -578,6 +578,31 @@
           </div>
         </section>
 
+        <section class="card">
+          <h2 class="card-title">
+            🐰 4. 후배들에게 남기는 꿀팁!
+          </h2>
+
+          <div class="field">
+            <label for="tip">
+              🌼 후배들에게 쌤/한국사수업에 대한 꿀팁을 남긴다면?
+              <span class="optional">선택</span>
+            </label>
+            <p class="hint">
+              후배들이 역사 수업을 더 잘 즐기려면 어떻게 하면 좋을까요?
+              편하게 적어주세요!
+            </p>
+            <textarea
+              id="tip"
+              name="tip"
+              maxlength="2000"
+              placeholder="예) 수업 시간에 필기보다 선생님 말씀에 집중하면 이해가 훨씬 잘 돼요!"></textarea>
+            <div class="counter">
+              <span data-count="tip">0</span> / 2000자
+            </div>
+          </div>
+        </section>
+
         <!-- 자동화된 스팸 입력을 감지하는 숨겨진 칸 -->
         <div class="hidden-trap" aria-hidden="true">
           <label for="website">이 칸은 비워두세요</label>
@@ -646,7 +671,8 @@
 
   const allIds = [
     ...requiredIds,
-    "method"
+    "method",
+    "tip"
   ];
 
   // 브라우저 탭 안에서만 임시 저장
@@ -697,7 +723,7 @@
     progressText.textContent = percent + "% 완성";
     progressTrack.setAttribute("aria-valuenow", percent);
 
-    ["activity", "lesson", "method", "message"]
+    ["activity", "lesson", "method", "message", "tip"]
       .forEach(id => {
         const value = document.getElementById(id).value;
         const counter = document.querySelector(
@@ -740,6 +766,8 @@
       method: document.getElementById("method")
         .value.trim(),
       message: document.getElementById("message")
+        .value.trim(),
+      tip: document.getElementById("tip")
         .value.trim(),
       website: document.getElementById("website")
         .value

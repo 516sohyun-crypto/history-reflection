@@ -63,6 +63,7 @@ exports.handler = async function(event) {
     lesson: clean(data.lesson),
     method: clean(data.method),
     message: clean(data.message),
+    tip: clean(data.tip),
     website: clean(data.website)
   };
 
@@ -92,7 +93,7 @@ exports.handler = async function(event) {
   }
 
   if (payload.studentName.length > 30 ||
-      ["activity", "lesson", "method", "message"]
+      ["activity", "lesson", "method", "message", "tip"]
         .some(key => payload[key].length > 2000)) {
     return jsonResponse(400, {
       success: false,
